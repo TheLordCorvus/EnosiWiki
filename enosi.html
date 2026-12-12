@@ -25,6 +25,7 @@ body.wide #info{left:auto;right:24px;bottom:auto;top:50%;transform:translateY(-5
 .art{margin-top:10px;width:100%;height:min(200px,22vh);border:1px dashed var(--edge);border-radius:10px;display:grid;place-items:center;overflow:hidden;cursor:pointer;box-sizing:border-box;font:500 15px/1.3 "Cormorant Garamond",Georgia,serif;color:#8fa8d0;background:rgba(95,143,208,.06)}
 .art:has(img){border-style:solid}
 .art img{width:100%;height:100%;object-fit:cover;display:block}
+#detailArt img[src^="data:image/png"],#detailArt img[src^="data:image/webp"],#detailArt img[src*=".png"],#detailArt img[src*=".webp"]{object-fit:contain;background:transparent}
 body:not(.editor) .art{cursor:default}
 body.wide .art{height:auto;aspect-ratio:4/3}
 #info .go{display:block;margin-top:6px;font-size:14px;font-style:italic;opacity:.75}
@@ -66,21 +67,21 @@ body.wide .art{height:auto;aspect-ratio:4/3}
 .detail-quote{display:grid;gap:6px;text-align:left;min-width:0}
 .detail-quote label{font:700 12px Cinzel,Georgia,serif;letter-spacing:.05em;opacity:.85}
 .detail-quote input{width:100%;min-width:0;background:#070d26;color:var(--fg);border:1px solid var(--edge);border-radius:8px;padding:6px 9px;font:500 14px/1.3 "Cormorant Garamond",Georgia,serif;box-sizing:border-box}
-.detail-body{font:500 17px/1.5 "Cormorant Garamond",Georgia,serif;white-space:pre-wrap;overflow:visible}
-.detail-body h2,.detail-body h3,.detail-body h4{font-family:Cinzel,Georgia,serif;margin:.6em 0 .3em;line-height:1.25}
-.detail-body h2{font-size:19px;letter-spacing:.05em}
-.detail-body h3{font-size:17px}
-.detail-body h4{font-size:15px;opacity:.9}
-.detail-body ul{margin:.4em 0 .4em 1.2em;padding:0}
-.detail-body p{margin:.35em 0}
-.detail-body hr{border:0;border-top:1px solid var(--edge);opacity:.6;margin:.7em 0}
-.detail-body img{display:block;width:auto;height:auto;max-width:100%;max-height:min(200px,22vh);object-fit:contain;border-radius:10px;margin:.6em auto}
-.detail-body img.img-L{float:left;margin:.3em .9em .4em 0}
-.detail-body img.img-R{float:right;margin:.3em 0 .4em .9em}
-.detail-body::after{content:'';display:block;clear:both}
-.detail-body:empty::before{content:'Sin texto guardado.';opacity:.6;font-style:italic}
-.detail-preview{border:1px dashed var(--edge);border-radius:10px;padding:10px 12px;max-height:30vh;overflow:auto;background:rgba(5,8,23,.5);font:500 16px/1.5 "Cormorant Garamond",Georgia,serif}
-.detail-preview h2,.detail-preview h3,.detail-preview h4{font-family:Cinzel,Georgia,serif;margin:.5em 0 .25em}
+.detail-body,.detail-preview{font:500 17px/1.5 "Cormorant Garamond",Georgia,serif}
+.detail-body{white-space:pre-wrap;overflow:visible}
+.detail-body h2,.detail-body h3,.detail-body h4,.detail-preview h2,.detail-preview h3,.detail-preview h4{font-family:Cinzel,Georgia,serif;margin:.6em 0 .3em;line-height:1.25}
+.detail-body h2,.detail-preview h2{font-size:19px;letter-spacing:.05em}
+.detail-body h3,.detail-preview h3{font-size:17px}
+.detail-body h4,.detail-preview h4{font-size:15px;opacity:.9}
+.detail-body ul,.detail-preview ul{margin:.4em 0 .4em 1.2em;padding:0}
+.detail-body p,.detail-preview p{margin:.35em 0}
+.detail-body hr,.detail-preview hr{border:0;border-top:1px solid var(--edge);opacity:.6;margin:.7em 0}
+.detail-body img,.detail-preview img{display:block;width:auto;height:auto;max-width:100%;max-height:min(200px,22vh);object-fit:contain;border-radius:10px;margin:.6em auto}
+.detail-body img.img-L,.detail-preview img.img-L{float:left;margin:.3em .9em .4em 0}
+.detail-body img.img-R,.detail-preview img.img-R{float:right;margin:.3em 0 .4em .9em}
+.detail-body::after,.detail-preview::after{content:'';display:block;clear:both}
+.detail-body:empty::before,.detail-preview:empty::before{content:'Sin texto guardado.';opacity:.6;font-style:italic}
+.detail-preview{border:1px dashed var(--edge);border-radius:10px;padding:10px 12px;max-height:30vh;overflow:auto;background:rgba(5,8,23,.5)}
 .detail-body blockquote,.detail-preview blockquote{border-left:3px solid var(--edge);margin:.5em 0;padding:.2em 0 .2em .8em;opacity:.9;font-style:italic}
 .detail-body table,.detail-preview table{border-collapse:collapse;margin:.5em 0;font-size:15px}
 .detail-body th,.detail-body td,.detail-preview th,.detail-preview td{border:1px solid var(--edge);padding:4px 8px;text-align:left}
@@ -133,9 +134,9 @@ a.wiki-link,.wiki-link{color:inherit;text-decoration:none;cursor:pointer}
 #searchbtn{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:4;width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(11,18,48,.82);color:var(--fg);border:1px solid var(--edge);cursor:pointer;backdrop-filter:blur(6px)}
 #searchbtn:hover{background:rgba(95,143,208,.22)}
 #detailSearch{padding:8px 10px!important;font-size:17px;line-height:1;min-width:38px;min-height:38px;display:inline-flex;align-items:center;justify-content:center}
-#searchbox,#linkbox{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:rgba(5,8,23,.78);backdrop-filter:blur(6px)}
-#linkbox{z-index:9}
-#searchbox[hidden],#linkbox[hidden]{display:none}
+#searchbox,#linkbox,#imgbox{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:rgba(5,8,23,.78);backdrop-filter:blur(6px)}
+#linkbox,#imgbox{z-index:9}
+#searchbox[hidden],#linkbox[hidden],#imgbox[hidden]{display:none}
 .search-box{width:min(600px,94vw);max-height:min(82vh,720px);display:flex;flex-direction:column;background:rgba(11,18,48,.97);border:1px solid var(--edge);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.55);overflow:hidden}
 .search-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(95,143,208,.35)}
 .search-head>svg{flex:0 0 auto;opacity:.7}
@@ -158,10 +159,21 @@ mark.srchit{background:rgba(95,143,208,.42);color:#fff;border-radius:3px;padding
 .text-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 .text-tools button{padding:6px 10px;background:rgba(95,143,208,.15);color:var(--fg);border:1px solid var(--edge);border-radius:999px;font:700 12px Cinzel,Georgia,serif;cursor:pointer}
 .text-tools button:hover{background:rgba(95,143,208,.26)}
+.img-panel{padding:14px 16px;display:grid;gap:12px}
+.img-panel h3{margin:0;font:700 15px Cinzel,Georgia,serif;letter-spacing:.05em;text-align:center}
+.img-panel label{font:700 11px Cinzel,Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#9fb4d8}
+.img-align-row{display:flex;gap:8px;flex-wrap:wrap}
+.img-align-btn{flex:1 1 0;padding:8px 10px;background:rgba(95,143,208,.15);color:var(--fg);border:1px solid var(--edge);border-radius:999px;font:700 12px Cinzel,Georgia,serif;cursor:pointer}
+.img-align-btn:hover,.img-align-btn.on{background:rgba(95,143,208,.32)}
+.img-size-row{display:grid;grid-template-columns:1fr 64px;gap:10px;align-items:center}
+.img-size-row input[type=range]{width:100%}
+.img-size-num{width:64px;background:#070d26;color:var(--fg);border:1px solid var(--edge);border-radius:8px;padding:6px 8px;font:500 14px "Cormorant Garamond",Georgia,serif;box-sizing:border-box}
+.detail-preview img[data-img-token]{cursor:nwse-resize}
+.detail-preview img[data-img-token]:hover{outline:1px dashed var(--edge);outline-offset:-1px}
 #linkNotice{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;max-width:min(440px,92vw);padding:10px 16px;background:rgba(11,18,48,.97);border:1px solid var(--edge);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:700 12px Cinzel,Georgia,serif;letter-spacing:.03em;text-align:center;color:var(--fg)}
 #linkNotice[hidden]{display:none}
 @media(max-width:899px){
- #searchbox,#linkbox{align-items:flex-start;padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px))}
+ #searchbox,#linkbox,#imgbox{align-items:flex-start;padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px))}
  .search-box{width:100%;max-height:74dvh}
  #searchInput,#linkSearch{font-size:16px}
  .search-row{min-height:52px;padding:11px 8px}
@@ -175,12 +187,13 @@ mark.srchit{background:rgba(95,143,208,.42);color:#fff;border-radius:3px;padding
 <div id="zoombox"><button id="zin" type="button" aria-label="Acercar">+</button><button id="zout" type="button" aria-label="Alejar">−</button><button id="zfit" type="button" class="small" aria-label="Ver todo">TODO</button></div>
 <button id="searchbtn" type="button" aria-label="Buscar en la wiki" title="Buscar (Ctrl/Cmd+K)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg></button>
 <div id="info"><b>Enosi</b><span>Toca una placa del caparazón para explorarla.</span></div>
-<div id="detail" hidden><div class="detail-box" id="detailBox"><div class="detail-head"><h2 id="detailTitle">Radomir</h2><div class="detail-actions"><button id="detailBack" type="button" hidden title="Volver a la ficha anterior">← Volver</button><button id="detailSearch" type="button" aria-label="Buscar en la wiki" title="Buscar (Ctrl/Cmd+K)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg></button><button id="detailEdit" type="button">Editar</button><button id="detailX" type="button" aria-label="Cerrar">×</button></div></div><div class="detail-cols"><div class="detail-main"><div class="detail-body" id="detailBody"></div><div class="text-tools" id="textTools" hidden><button id="detailLinkBtn" type="button" title="Vincular selección a un nodo">🔗 Vincular</button><button id="detailUnlinkBtn" type="button" title="Quitar vínculo de la selección">⛓️‍💥 Quitar vínculo</button></div><textarea id="detailText" placeholder="# Título&#10;**negrita** *cursiva* [enlace](https://…)&#10;> cita  | a | b |&#10;![t](img:ID|izq|50%)" hidden></textarea><div class="detail-preview" id="detailPreview" hidden></div></div><div class="detail-side"><div class="detail-img-title"><h3 id="headlineView"></h3><input id="f_headline" placeholder="Título superior" hidden></div><div class="detail-quote" id="quoteField" hidden><label for="f_citado">Citado</label><input id="f_citado" type="text" placeholder="Frase al pasar el cursor" autocomplete="off"></div><div class="art" id="detailArt"><span>Imagen<br>clic para añadir</span></div><button id="detailImgBtn" type="button">Añadir imagen</button><button id="detailImgPath" type="button" hidden>Usar ruta</button><button id="detailImgDel" type="button" hidden>Quitar imagen</button><div class="detail-fields" id="detailFields" hidden></div><div class="detail-fields-view" id="detailFieldsView"></div></div></div><div class="detail-row"><span id="detailSaved" hidden>Guardado ✓</span><span id="storeMeter"></span><button id="detailExport" type="button">Exportar</button><button id="detailImport" type="button">Importar</button><button id="detailImgInline" type="button" hidden>Imagen en texto</button><button id="detailSave" type="button" hidden title="Guarda en este navegador y publica solo los cambios de esta ficha">Guardar y publicar</button><button id="detailClose" type="button">Cerrar</button></div><input type="file" id="backupFile" accept="application/json" hidden><input type="file" id="inlineFile" accept="image/*" hidden></div></div>
+<div id="detail" hidden><div class="detail-box" id="detailBox"><div class="detail-head"><h2 id="detailTitle">Radomir</h2><div class="detail-actions"><button id="detailBack" type="button" hidden title="Volver a la ficha anterior">← Volver</button><button id="detailSearch" type="button" aria-label="Buscar en la wiki" title="Buscar (Ctrl/Cmd+K)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg></button><button id="detailEdit" type="button">Editar</button><button id="detailX" type="button" aria-label="Cerrar">×</button></div></div><div class="detail-cols"><div class="detail-main"><div class="detail-body" id="detailBody"></div><div class="text-tools" id="textTools" hidden><button id="detailBoldBtn" type="button" title="Aplicar negrita a la selección"><strong>N</strong> Negrita</button><button id="detailItalicBtn" type="button" title="Aplicar cursiva a la selección"><em>I</em> Cursiva</button><button id="detailUnderlineBtn" type="button" title="Aplicar subrayado a la selección"><u>U</u> Subrayado</button><button id="detailImgAdjustBtn" type="button" title="Ajustar alineación y tamaño de la imagen">🖼 Ajustar imagen</button><button id="detailLinkBtn" type="button" title="Vincular selección a un nodo">🔗 Vincular</button><button id="detailUnlinkBtn" type="button" title="Quitar vínculo de la selección">⛓️‍💥 Quitar vínculo</button></div><textarea id="detailText" placeholder="# Título&#10;**negrita** *cursiva* [enlace](https://…)&#10;> cita  | a | b |&#10;![t](img:ID|izq|50%)" hidden></textarea><div class="detail-preview" id="detailPreview" hidden></div></div><div class="detail-side"><div class="detail-img-title"><h3 id="headlineView"></h3><input id="f_headline" placeholder="Título superior" hidden></div><div class="detail-quote" id="quoteField" hidden><label for="f_citado">Citado</label><input id="f_citado" type="text" placeholder="Frase al pasar el cursor" autocomplete="off"></div><div class="art" id="detailArt"><span>Imagen<br>clic para añadir</span></div><button id="detailImgBtn" type="button">Añadir imagen</button><button id="detailImgPath" type="button" hidden>Usar ruta</button><button id="detailImgDel" type="button" hidden>Quitar imagen</button><div class="detail-fields" id="detailFields" hidden></div><div class="detail-fields-view" id="detailFieldsView"></div></div></div><div class="detail-row"><span id="detailSaved" hidden>Guardado ✓</span><span id="storeMeter"></span><button id="detailExport" type="button">Exportar</button><button id="detailImport" type="button">Importar</button><button id="detailImgInline" type="button" hidden>Imagen en texto</button><button id="detailSave" type="button" hidden title="Guarda en este navegador y publica solo los cambios de esta ficha">Guardar y publicar</button><button id="detailClose" type="button">Cerrar</button></div><input type="file" id="backupFile" accept="application/json" hidden><input type="file" id="inlineFile" accept="image/*" hidden></div></div>
 <div id="linkNotice" hidden role="status" aria-live="polite"></div>
 <div id="addbox" hidden><div class="add-form"><h2>Nueva placa</h2><label>Nombre</label><input type="text" id="addName" maxlength="60" placeholder="Nombre del nodo"><label>Color</label><div class="add-colors" id="addColors"></div><label>O personalizado</label><input type="color" id="addCustom" value="#5f8fd0"><div class="detail-row"><button id="addCreate" type="button">Crear</button><button id="addCancel" type="button">Cancelar</button></div></div></div>
 <div id="confirmbox" hidden><div class="confirm-box"><h2 id="confirmTitle">Eliminar</h2><p id="confirmMsg"></p><div class="detail-row" style="justify-content:center"><button id="confirmOk" type="button">Eliminar</button><button id="confirmNo" type="button">Cancelar</button></div></div></div>
 <div id="searchbox" hidden><div class="search-box" role="dialog" aria-modal="true" aria-label="Buscar en la wiki"><div class="search-head"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg><input id="searchInput" type="search" placeholder="Buscar nombre, lugar o palabra…" autocomplete="off" spellcheck="false" aria-label="Buscar en la wiki"><button id="searchClose" type="button" aria-label="Cerrar">×</button></div><div id="searchCount" class="search-count" aria-live="polite">Busca un nombre, un lugar o una palabra…</div><div id="searchList" class="search-list" role="listbox" aria-label="Resultados"></div></div></div>
 <div id="linkbox" hidden><div class="search-box" role="dialog" aria-modal="true" aria-label="Vincular a un nodo"><div class="search-head"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1.1"></path></svg><input id="linkSearch" type="search" placeholder="Buscar nodo destino" autocomplete="off" spellcheck="false" aria-label="Buscar nodo destino"><button id="linkClose" type="button" aria-label="Cerrar">×</button></div><div id="linkCount" class="search-count" aria-live="polite"></div><div id="linkList" class="search-list" role="listbox" aria-label="Nodos"></div></div></div>
+<div id="imgbox" hidden><div class="search-box img-panel" role="dialog" aria-modal="true" aria-labelledby="imgPanelTitle"><h3 id="imgPanelTitle">Tamaño y alineación</h3><div class="img-align-row" role="group" aria-label="Alineación"><button type="button" class="img-align-btn" data-align="izq">Izquierda</button><button type="button" class="img-align-btn" data-align="centro">Centro</button><button type="button" class="img-align-btn" data-align="der">Derecha</button></div><label for="imgSizeRange">Tamaño</label><div class="img-size-row"><input id="imgSizeRange" type="range" min="10" max="100" step="5" value="50"><input id="imgSizeNum" class="img-size-num" type="number" min="10" max="100" step="5" value="50" aria-label="Tamaño en porcentaje"></div><div class="detail-row"><button id="imgPanelCancel" type="button">Cancelar</button><button id="imgPanelOk" type="button">Insertar</button></div></div></div>
 <script>
 // ================= DATOS DE ENOSI (edita solo este bloque) =================
 // Cada vista: {title, nodes:[...]}. Caparazón: h = 0 centro, 1-6 anillo,
@@ -889,9 +902,11 @@ function saveFields(){let o={};try{o=JSON.parse(lsGet(dfk())||'{}')||{}}catch(e)
 function paintDetailArt(){const n=NODES[detailNode],im=n&&safeImg(n.img);const ph=(EDITOR&&!detailText.hidden)?'Imagen<br>clic para añadir':'Sin ilustración';detailArt.innerHTML=im?'<img alt="'+attr(n.name)+'" src="'+attr(im)+'">':'<span>'+ph+'</span>';const e2=detailArt.querySelector('img');if(e2)e2.addEventListener('error',()=>{e2.title='No se encontró '+n.img;e2.style.opacity='.3'});const del=document.getElementById('detailImgDel');if(del)del.hidden=detailText.hidden||!im}
 function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function inlineSrc(id){return lsGet(inlineKey(id))}
-function imgTag(alt,src,opt){let al='c',w=0;(opt||'').split('|').forEach(p=>{p=p.trim().toLowerCase();const pc=p.match(/^(\d{1,3})%$/);if(pc)w=Math.min(100,Math.max(10,+pc[1]));else if(/^(izq|izquierda|left)$/.test(p))al='L';else if(/^(der|dcha|derecha|right)$/.test(p))al='R';else if(/^(centro|center|c)$/.test(p))al='c'});
+function canvasHasAlpha(c){try{const x=c.getContext('2d',{willReadFrequently:true}),d=x.getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i]<255)return true;return false}catch(e){return false}}
+function encodeUploadImage(c,file){const alphaType=/^image\/(png|webp|gif|avif)$/i.test((file&&file.type)||'');return alphaType&&canvasHasAlpha(c)?{url:c.toDataURL('image/png'),ext:'png'}:{url:c.toDataURL('image/jpeg',.82),ext:'jpg'}}
+function imgTag(alt,src,opt,tok){let al='c',w=0;(opt||'').split('|').forEach(p=>{p=p.trim().toLowerCase();const pc=p.match(/^(\d{1,3})%$/);if(pc)w=Math.min(100,Math.max(10,+pc[1]));else if(/^(izq|izquierda|left)$/.test(p))al='L';else if(/^(der|dcha|derecha|right)$/.test(p))al='R';else if(/^(centro|center|c)$/.test(p))al='c'});
  if(al!=='c'&&!w)w=50;
- return '<img alt="'+attr(alt)+'" src="'+src+'"'+(al==='c'?'':' class="img-'+al+'"')+(w?' style="width:'+w+'%"':'')+'>';}
+ return '<img alt="'+attr(alt)+'" src="'+src+'"'+(tok?' data-img-token="'+attr(tok)+'"':'')+(al==='c'?'':' class="img-'+al+'"')+(w?' style="width:'+w+'%"':'')+'>';}
 function findNodeRef(vk,sl){
  if(!VIEWS[vk])return null;
  const all=vk===view?NODES:((VIEWS[vk].nodes||[]).concat(loadCustom(vk)));
@@ -909,7 +924,7 @@ function wikiLinkHtml(label,vk,sl){
 function inlineWikiLinks(s){
  return String(s==null?'':s).replace(/\[((?:\\.|[^\]])+)\]\(nodo:([a-z0-9-]+)\/([a-z0-9-]+)\)/g,(m,label,vk,sl,offset,whole)=>(offset>0&&whole.charAt(offset-1)==='!')?m:wikiLinkHtml(label,vk,sl));
 }
-function inlineFmt(s){return inlineWikiLinks(s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>')).replace(/(^|[^!])\[([^\]]+)\]\((https?:[^)\s"']+)\)/g,'$1<a href="$3" target="_blank" rel="noopener">$2</a>').replace(/!\[([^\]]*)\]\(img:([A-Za-z0-9_-]+)(?:\|([^)]*))?\)/g,(m,alt,id,opt)=>{const src=safeImg(inlineSrc(id));return src?imgTag(alt,src,opt):'<em>[imagen no encontrada]</em>'}).replace(/!\[([^\]]*)\]\((Images\/[A-Za-z0-9._-]+\.(?:png|jpe?g|webp|gif|avif))(?:\|([^)]*))?\)/gi,(m,alt,src,opt)=>safeImg(src)?imgTag(alt,src,opt):'<em>[imagen no encontrada]</em>')}
+function inlineFmt(s){return inlineWikiLinks(s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>').replace(/__(.+?)__/g,'<u>$1</u>')).replace(/(^|[^!])\[([^\]]+)\]\((https?:[^)\s"']+)\)/g,'$1<a href="$3" target="_blank" rel="noopener">$2</a>').replace(/!\[([^\]]*)\]\(img:([A-Za-z0-9_-]+)(?:\|([^)]*))?\)/g,(m,alt,id,opt)=>{const src=safeImg(inlineSrc(id));return src?imgTag(alt,src,opt,'img:'+id):'<em>[imagen no encontrada]</em>'}).replace(/!\[([^\]]*)\]\((Images\/[A-Za-z0-9._-]+\.(?:png|jpe?g|webp|gif|avif))(?:\|([^)]*))?\)/gi,(m,alt,src,opt)=>safeImg(src)?imgTag(alt,src,opt,src):'<em>[imagen no encontrada]</em>')}
 function renderMarkup(src){const out=[];let ul=false,qt=[],tb=[];
  const closeUl=()=>{if(ul){out.push('</ul>');ul=false}};
  const flushQ=()=>{if(qt.length){out.push('<blockquote>'+qt.map(l=>inlineFmt(l)).join('<br>')+'</blockquote>');qt=[]}};
@@ -1163,7 +1178,7 @@ searchBox.addEventListener('keydown',e=>{
 });
 searchClose.addEventListener('click',()=>closeSearch());
 // ===== Enlaces internos: selector y acciones de texto =====
-const linkBox=document.getElementById('linkbox'),linkSearch=document.getElementById('linkSearch'),linkList=document.getElementById('linkList'),linkCount=document.getElementById('linkCount'),linkClose=document.getElementById('linkClose'),linkNotice=document.getElementById('linkNotice'),detailLinkBtn=document.getElementById('detailLinkBtn'),detailUnlinkBtn=document.getElementById('detailUnlinkBtn');
+const linkBox=document.getElementById('linkbox'),linkSearch=document.getElementById('linkSearch'),linkList=document.getElementById('linkList'),linkCount=document.getElementById('linkCount'),linkClose=document.getElementById('linkClose'),linkNotice=document.getElementById('linkNotice'),detailLinkBtn=document.getElementById('detailLinkBtn'),detailUnlinkBtn=document.getElementById('detailUnlinkBtn'),detailBoldBtn=document.getElementById('detailBoldBtn'),detailItalicBtn=document.getElementById('detailItalicBtn'),detailUnderlineBtn=document.getElementById('detailUnderlineBtn');
 let linkCtx=null,linkNoticeTimer=null;
 const linkFold=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const escapeWikiLabel=s=>String(s==null?'':s).replace(/\\/g,'\\\\').replace(/\]/g,'\\]');
@@ -1227,6 +1242,21 @@ function unlinkInput(input){
 function unlinkSelection(){if(detail.hidden||detailText.hidden)return;unlinkInput(detailText)}
 detailLinkBtn.addEventListener('click',openLinkPicker);
 detailUnlinkBtn.addEventListener('click',unlinkSelection);
+function applyTextMarker(marker){
+ if(detail.hidden||detailText.hidden)return;
+ const input=detailText,v=input.value,s=input.selectionStart,e=input.selectionEnd;
+ if(s==null||e==null)return;
+ const raw=v.slice(s,e);
+ if(/[\r\n]/.test(raw)){notify('Selecciona texto en una sola línea.');return}
+ let out,ns,ne;
+ if(s===e){out=v.slice(0,s)+marker+marker+v.slice(e);ns=ne=s+marker.length}
+ else if(raw.length>marker.length*2&&raw.startsWith(marker)&&raw.endsWith(marker)){const inner=raw.slice(marker.length,raw.length-marker.length);out=v.slice(0,s)+inner+v.slice(e);ns=s;ne=s+inner.length}
+ else{out=v.slice(0,s)+marker+raw+marker+v.slice(e);ns=s+marker.length;ne=e+marker.length}
+ input.value=out;input.focus();input.setSelectionRange(ns,ne);input.dispatchEvent(new Event('input',{bubbles:true}));
+}
+detailBoldBtn.addEventListener('click',()=>applyTextMarker('**'));
+detailItalicBtn.addEventListener('click',()=>applyTextMarker('*'));
+detailUnderlineBtn.addEventListener('click',()=>applyTextMarker('__'));
 linkClose.addEventListener('click',closeLinkBox);
 linkBox.addEventListener('click',e=>{if(e.target===linkBox)closeLinkBox()});
 linkBox.addEventListener('keydown',e=>{
@@ -1250,10 +1280,72 @@ document.getElementById('detailFields').addEventListener('click',e=>{
  if(b.getAttribute('data-act')==='link')openFieldPicker(id);
  else unlinkInput(document.getElementById('f_'+id));
 });
+// ===== Imagen en texto: tamaño/alineación y arrastre en la previsualización =====
+const imgBox=document.getElementById('imgbox'),imgPanelTitle=document.getElementById('imgPanelTitle'),imgSizeRange=document.getElementById('imgSizeRange'),imgSizeNum=document.getElementById('imgSizeNum'),imgPanelOk=document.getElementById('imgPanelOk'),imgPanelCancel=document.getElementById('imgPanelCancel'),detailImgAdjustBtn=document.getElementById('detailImgAdjustBtn'),detailPreviewEl=document.getElementById('detailPreview');
+let imgPanelCtx=null,imgPanelAlign='centro';
+const IMG_TOKEN_RE=/!\[([^\]]*)\]\((img:[A-Za-z0-9_-]+|Images\/[A-Za-z0-9._-]+\.(?:png|jpe?g|webp|gif|avif))(?:\|([^)]*))?\)/gi;
+function parseImgOpts(opt){let align='centro',size=0;(opt||'').split('|').forEach(p=>{p=p.trim().toLowerCase();const pc=p.match(/^(\d{1,3})%$/);if(pc)size=Math.min(100,Math.max(10,+pc[1]));else if(/^(izq|izquierda|left)$/.test(p))align='izq';else if(/^(der|dcha|derecha|right)$/.test(p))align='der'});if(!size)size=align==='centro'?100:50;return{align,size}}
+function findImgTokens(){const v=detailText.value,re=new RegExp(IMG_TOKEN_RE.source,'gi'),out=[];let m;while((m=re.exec(v))){const o=parseImgOpts(m[3]);out.push({start:m.index,end:re.lastIndex,alt:m[1],target:m[2],opt:m[3]||'',align:o.align,size:o.size})}return out}
+function buildImgToken(alt,target,align,size){const sz=Math.min(100,Math.max(10,Math.round(+size||50)));return '!['+String(alt==null?'imagen':alt)+']('+target+'|'+align+'|'+sz+'%)'}
+function currentImgPanelSize(){return Math.min(100,Math.max(10,Math.round(+imgSizeNum.value||+imgSizeRange.value||50)))}
+function syncImgPanel(){document.querySelectorAll('.img-align-btn').forEach(b=>b.classList.toggle('on',b.getAttribute('data-align')===imgPanelAlign))}
+function openImgPanel(ctx){imgPanelCtx=ctx;imgPanelAlign=ctx.align||'centro';imgSizeRange.value=ctx.size||50;imgSizeNum.value=ctx.size||50;imgPanelTitle.textContent=ctx.mode==='insert'?'Insertar imagen':'Ajustar imagen';imgPanelOk.textContent=ctx.mode==='insert'?'Insertar':'Aplicar';syncImgPanel();imgBox.hidden=false;setTimeout(()=>{try{imgSizeRange.focus()}catch(e){}},30)}
+function hideImgPanel(){imgBox.hidden=true;imgPanelCtx=null}
+function cancelImgPanel(){const ctx=imgPanelCtx;if(ctx&&ctx.mode==='insert'&&ctx.pendingKey&&ctx.pendingUrl&&lsGet(ctx.pendingKey)===ctx.pendingUrl){try{localStorage.removeItem(ctx.pendingKey)}catch(e){}}hideImgPanel();try{detailText.focus()}catch(e){}}
+function applyImgPanel(){
+ const ctx=imgPanelCtx;if(!ctx)return;
+ const tok=buildImgToken(ctx.alt,ctx.target,imgPanelAlign,currentImgPanelSize()),v=detailText.value;
+ const a=Math.max(0,Math.min(v.length,ctx.start)),b=Math.max(a,Math.min(v.length,ctx.end));
+ detailText.value=v.slice(0,a)+tok+v.slice(b);hideImgPanel();
+ detailText.focus();detailText.setSelectionRange(a+tok.length,a+tok.length);detailText.dispatchEvent(new Event('input',{bubbles:true}));
+ if(ctx.mode==='insert'&&ctx.uploadUrl&&window.NUBE&&NUBE.activo&&NUBE.activo()){const u=ctx.uploadUrl,k=ctx.pendingKey;NUBE.subirImagen(u,view+'/'+dName()+'/inline-'+ctx.id+'.'+ctx.ext).then(url=>{if(!url)return;const probe=new Image();probe.onload=()=>{if(lsGet(k)!==u)return;try{localStorage.setItem(k,url)}catch(e){}};probe.onerror=()=>console.warn('La imagen del texto subió a la nube, pero su URL no pudo cargarse; se mantiene la copia local.');probe.src=url})}
+}
+function openImgInsertPanel(info){openImgPanel({mode:'insert',start:info.start,end:info.end,alt:'imagen',target:'img:'+info.id,align:'centro',size:100,id:info.id,ext:info.ext,pendingKey:info.key,pendingUrl:info.url,uploadUrl:info.url})}
+function openImgAdjustPanel(){
+ if(detail.hidden||detailText.hidden)return;
+ const s=detailText.selectionStart,e=detailText.selectionEnd;if(s==null||e==null)return;
+ const toks=findImgTokens().filter(t=>(s===e&&(s>=t.start&&s<=t.end))||(s!==e&&t.start<e&&t.end>s));
+ if(!toks.length){notify('Coloca el cursor dentro de una imagen o selecciónala para ajustarla.');return}
+ const t=toks[0];openImgPanel({mode:'edit',start:t.start,end:t.end,alt:t.alt,target:t.target,align:t.align,size:t.size});
+}
+detailImgAdjustBtn.addEventListener('click',openImgAdjustPanel);
+document.querySelectorAll('.img-align-btn').forEach(b=>b.addEventListener('click',()=>{imgPanelAlign=b.getAttribute('data-align')||'centro';syncImgPanel()}));
+imgSizeRange.addEventListener('input',()=>{imgSizeNum.value=imgSizeRange.value});
+imgSizeNum.addEventListener('input',()=>{const n=Math.min(100,Math.max(10,Math.round(+imgSizeNum.value||50)));imgSizeRange.value=n});
+imgPanelOk.addEventListener('click',applyImgPanel);
+imgPanelCancel.addEventListener('click',cancelImgPanel);
+imgBox.addEventListener('click',e=>{if(e.target===imgBox)cancelImgPanel()});
+imgBox.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cancelImgPanel();return}
+ if(e.key!=='Tab')return;
+ const f=[...imgBox.querySelectorAll('input,button')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
+ const first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+function imgTokenForPreviewEl(im){const key=im.getAttribute('data-img-token');if(!key)return null;const toks=findImgTokens().filter(t=>t.target===key);if(!toks.length)return null;const same=[...detailPreviewEl.querySelectorAll('img[data-img-token]')].filter(x=>x.getAttribute('data-img-token')===key);const ord=Math.max(0,same.indexOf(im));return toks[Math.min(ord,toks.length-1)]}
+function previewContentWidth(){const cs=getComputedStyle(detailPreviewEl);return Math.max(1,detailPreviewEl.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0)-parseFloat(cs.borderLeftWidth||0)-parseFloat(cs.borderRightWidth||0))}
+detailPreviewEl.addEventListener('pointerdown',e=>{
+ if(detailText.hidden)return;
+ const im=e.target.closest?e.target.closest('img[data-img-token]'):null;if(!im)return;
+ const tok=imgTokenForPreviewEl(im);if(!tok)return;
+ e.preventDefault();e.stopPropagation();
+ const cw=previewContentWidth(),startX=e.clientX,startPct=Math.min(100,Math.max(10,Math.round((im.getBoundingClientRect().width/cw)*100)||tok.size)),sign=tok.align==='der'?-1:1;
+ let pct=startPct;
+ try{im.setPointerCapture(e.pointerId)}catch(err){}
+ const cleanup=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',finish);window.removeEventListener('pointercancel',cancel)};
+ const move=ev=>{pct=Math.min(100,Math.max(10,Math.round(startPct+sign*((ev.clientX-startX)/cw)*100)));im.style.width=pct+'%'};
+ const finish=()=>{cleanup();if(pct===startPct){im.style.width='';return}const nt=buildImgToken(tok.alt,tok.target,tok.align,pct),v=detailText.value,a=Math.max(0,Math.min(v.length,tok.start)),b=Math.max(a,Math.min(v.length,tok.end));detailText.value=v.slice(0,a)+nt+v.slice(b);detailText.dispatchEvent(new Event('input',{bubbles:true}));detailText.focus();detailText.setSelectionRange(a+nt.length,a+nt.length)};
+ const cancel=()=>{cleanup();im.style.width=''};
+ window.addEventListener('pointermove',move);window.addEventListener('pointerup',finish);window.addEventListener('pointercancel',cancel);
+});
 document.getElementById('searchbtn').addEventListener('click',e=>openSearch(e.currentTarget));
 document.getElementById('detailSearch').addEventListener('click',e=>openSearch(e.currentTarget));
 document.addEventListener('keydown',e=>{
  const k=(e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&(e.key==='k'||e.key==='K');
+ if(!imgBox.hidden){
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();cancelImgPanel();return}
+  if(k)return;
+ }
  if(!linkBox.hidden){
   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeLinkBox();linkCtx=null;return}
   if(k)return;
@@ -1265,7 +1357,9 @@ document.addEventListener('keydown',e=>{
  }
  if(searchOpen&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeSearch();return}
 },true);
-detail.addEventListener('click',e=>{if(e.target===detail)requestClose()});
+let detailPressInBox=false;
+detail.addEventListener('pointerdown',e=>{const bx=document.getElementById('detailBox');detailPressInBox=!!bx&&e.target!==detail&&bx.contains(e.target)},true);
+detail.addEventListener('click',e=>{const wasInBox=detailPressInBox;detailPressInBox=false;if(e.target===detail&&!wasInBox)requestClose()});
 detailEdit.addEventListener('click',()=>setEditing(true));
 detailSave.addEventListener('click',async()=>{if(detailNode<0)return;let okT=true;try{localStorage.setItem(dtk(),detailText.value)}catch(e){okT=false}const okF=saveFields();if(!okT||!okF){alert('No se pudo guardar todo: almacenamiento lleno o bloqueado por el navegador. Usa Exportar para respaldar.');return}autoBackup();readDetail();readFields();setEditing(false);if(shown>=0)say(shown);paintMeter();const st=document.getElementById('detailSaved');if(!st)return;const seq=++saveStatusSeq,nube=window.NUBE&&NUBE.activo&&NUBE.activo();st.hidden=false;clearTimeout(st._t);st.style.color='';st.textContent=nube?'Publicando…':'Guardado ✓';if(nube){let ok=false;try{ok=await NUBE.flush()}catch(e){console.warn('No se pudo publicar el guardado:',e)}if(seq!==saveStatusSeq)return;st.textContent=ok?'Publicado ✓':'Guardado solo en este navegador';st.style.color=ok?'':'#ffb86b';clearTimeout(st._t);st._t=setTimeout(()=>{st.hidden=true;st.style.color=''},ok?2200:5000)}else{st._t=setTimeout(()=>{st.hidden=true;st.style.color=''},2000)}});
 document.getElementById('detailExport').addEventListener('click',()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('enosi-')===0)o[k]=localStorage.getItem(k)}}catch(e){}
@@ -1298,11 +1392,11 @@ document.getElementById('addCreate').addEventListener('click',()=>{const nm=addN
 document.getElementById('detailImgInline').addEventListener('click',()=>{if(detailNode>=0&&!detailText.hidden)document.getElementById('inlineFile').click()});
 document.getElementById('inlineFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f||detailNode<0)return;const r=new FileReader();
  r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(1,720/im.width),c=document.createElement('canvas');c.width=im.width*m;c.height=im.height*m;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-  const u=c.toDataURL('image/jpeg',.82),id=String(Date.now()),k=inlineKey(id);
+  const enc=encodeUploadImage(c,f),u=enc.url,id=String(Date.now()),k=inlineKey(id);
   try{localStorage.setItem(k,u)}catch(x){alert('No cabe la imagen: almacenamiento lleno. Usa Exportar tras liberar espacio.');return}
-  if(window.NUBE&&NUBE.activo&&NUBE.activo())NUBE.subirImagen(u,view+'/'+dName()+'/inline-'+id+'.jpg').then(url=>{if(!url)return;const probe=new Image();probe.onload=()=>{if(lsGet(k)!==u)return;try{localStorage.setItem(k,url)}catch(e){}};probe.onerror=()=>console.warn('La imagen del texto subió a la nube, pero su URL no se pudo cargar; se mantiene la copia local.');probe.src=url});
-  const tok='![imagen](img:'+id+')',a=detailText.selectionStart||detailText.value.length,b=detailText.selectionEnd||a;
-  detailText.value=detailText.value.slice(0,a)+tok+detailText.value.slice(b);detailText.focus()};im.src=r.result};r.readAsDataURL(f);e.target.value=''});
+  void 0;
+  const a=detailText.selectionStart==null?detailText.value.length:detailText.selectionStart,b=detailText.selectionEnd==null?a:detailText.selectionEnd;openImgInsertPanel({start:a,end:b,id:id,ext:enc.ext,key:k,url:u});
+  };im.src=r.result};r.readAsDataURL(f);e.target.value=''});
 // imágenes: NODES[i].img acepta una imagen incrustada (data:image/...). También puedes hacer clic en el recuadro para elegir un archivo (solo se guarda en tu navegador).
 const fi=document.createElement('input');fi.type='file';fi.accept='image/*';
 const ik=i=>'enosi-img-'+(view==='root'?'root':view)+'-'+slug(NODES[i]&&NODES[i].name);
@@ -1314,10 +1408,10 @@ function loadImgs(){NODES.forEach((n,i)=>{if(!n.img){let v=lsGet(ik(i));if(v===n
 loadImgs();
 fi.addEventListener('change',()=>{const f=fi.files[0];const target=detail.hidden?shown:detailNode;const tn=NODES[target];if(!f||target<0||!tn)return;const k=target,r=new FileReader();
  r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(1,720/im.width),c=document.createElement('canvas');c.width=im.width*m;c.height=im.height*m;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-  const u=c.toDataURL('image/jpeg',.82),kk=ik(k);NODES[k].img=u;let okImg=true;try{localStorage.setItem(kk,u)}catch(e){okImg=false}if(detail.hidden){if(shown===k)say(k)}else paintDetailArt();if(!okImg)alert('Imagen visible solo esta sesión: almacenamiento lleno. Usa Exportar tras liberar espacio.');
+  const enc=encodeUploadImage(c,f),u=enc.url,kk=ik(k);NODES[k].img=u;let okImg=true;try{localStorage.setItem(kk,u)}catch(e){okImg=false}if(detail.hidden){if(shown===k)say(k)}else paintDetailArt();if(!okImg)alert('Imagen visible solo esta sesión: almacenamiento lleno. Usa Exportar tras liberar espacio.');
   if(window.NUBE&&NUBE.activo&&NUBE.activo()){
     const vk=view,nm=tn.name;
-    NUBE.subirImagen(u,(vk==='root'?'root':vk)+'/'+slug(nm)+'/'+Date.now()+'.jpg').then(url=>{
+    NUBE.subirImagen(u,(vk==='root'?'root':vk)+'/'+slug(nm)+'/'+Date.now()+'.'+enc.ext).then(url=>{
      if(!url)return;
      const probe=new Image();
      probe.onload=()=>{
