@@ -883,13 +883,14 @@ function hoverText(n){
 }
 // migración puntual: ficha compartida de Timsah -> J.Timsah
 (function(){try{const re=/^enosi-(text|fields|img|inline)-ascendidos-timsah(-.*)?$/,cp=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&re.test(k))cp.push(k)}cp.forEach(k=>{const nk=k.replace('-ascendidos-timsah','-ascendidos-j-timsah');if(lsGet(nk)===null){const v=lsGet(k);if(v!==null)lsSet(nk,v)}})}catch(e){}})();
-const FIELD_IDS=['titulo','raza','edad','genero','elemento','ascension','afiliacion','estado','allegados'];
+const FIELD_IDS=['titulo','origen','edad','genero','elemento','ascension','afiliacion','estado','allegados'];
 const ARMA_FIELDS=['elemento','creador','portador','tipo','categoria','estado'];
 const ERA_FIELDS=['anos'];
 const FIELD_SETS={armas:ARMA_FIELDS,tang:ARMA_FIELDS,caceria:ARMA_FIELDS,reliquiasplanos:ARMA_FIELDS,soberanas:ARMA_FIELDS,antiguos:ARMA_FIELDS,artprimordiales:ARMA_FIELDS,elementos:[],primordiales:['plano','estado'],guerra:ERA_FIELDS,imperio:ERA_FIELDS,apocalipsis:ERA_FIELDS,ocaso:ERA_FIELDS,nuevomundo:ERA_FIELDS,despertar:ERA_FIELDS,tormenta:ERA_FIELDS,naciones:['capital','gobierno','lideres','guardian','antiguos','creencias','afiliacion','falla','estado'],criaturas:['estado','localizacion','idioma','subraza','primera','longevidad'],planos:['senor','encarnacion','ascension','habilidades','fallas','asociados'],dragones:['afiliacionplano','jinete']};
-const FIELD_LABELS={titulo:'Título',raza:'Raza',edad:'Edad',genero:'Género',elemento:'Elemento',ascension:'Ascensión',afiliacion:'Afiliación',estado:'Estado',allegados:'Allegados',creador:'Creador',portador:'Portador actual',tipo:'Tipo de Arma',categoria:'Categoría',capital:'Capital',gobierno:'Gobierno',lideres:'Líder/es',guardian:'Guardián',antiguos:'Antiguos Líderes',creencias:'Creencias',falla:'Falla de Plano',localizacion:'Localización',idioma:'Idioma',subraza:'Subraza',primera:'Primera Aparición',longevidad:'Longevidad',senor:'Señor de Plano',encarnacion:'Encarnación',habilidades:'Habilidades',fallas:'Fallas de Plano',asociados:'Artefactos asociados',afiliacionplano:'Afiliación de Plano',jinete:'Jinete',anos:'Años transcurridos',plano:'Plano'};
+const FIELD_LABELS={titulo:'Título',origen:'Origen',edad:'Edad',genero:'Género',elemento:'Elemento',ascension:'Ascensión',afiliacion:'Afiliación',estado:'Estado',allegados:'Allegados',creador:'Creador',portador:'Portador actual',tipo:'Tipo de Arma',categoria:'Categoría',capital:'Capital',gobierno:'Gobierno',lideres:'Líder/es',guardian:'Guardián',antiguos:'Antiguos Líderes',creencias:'Creencias',falla:'Falla de Plano',localizacion:'Localización',idioma:'Idioma',subraza:'Subraza',primera:'Primera Aparición',longevidad:'Longevidad',senor:'Señor de Plano',encarnacion:'Encarnación',habilidades:'Habilidades',fallas:'Fallas de Plano',asociados:'Artefactos asociados',afiliacionplano:'Afiliación de Plano',jinete:'Jinete',anos:'Años transcurridos',plano:'Plano'};
 const activeFields=()=>activeFieldsFor(NODES[detailNode]);
-const activeFieldsFor=n=>(n&&n.cats)||FIELD_SETS[view]||FIELD_IDS;
+const activeFieldsFor=n=>{const fs=(n&&n.cats)||FIELD_SETS[view]||FIELD_IDS;return fs.map(id=>id==='raza'?'origen':id)};
+function migratedFieldObj(o,fields){if(!o||typeof o!=='object')return{};if(fields&&fields.indexOf('origen')<0)return o;if(o.origen==null&&o.raza!=null)o.origen=o.raza;if('raza' in o)delete o.raza;return o}
 let fieldsBuiltFor='';
 const fieldsSig=()=>view+'|'+activeFields().join(',');
 const LINK_TOOL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1.1"></path></svg>';
@@ -897,8 +898,8 @@ const UNLINK_TOOL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 function buildFields(){const w=document.getElementById('detailFields');if(!w)return;w.innerHTML=activeFields().map(id=>'<div class="field"><label>'+FIELD_LABELS[id]+'</label><div class="field-main"><input id="f_'+id+'"><button class="field-tool" type="button" data-field="'+id+'" data-act="link" title="Vincular una palabra de este campo" aria-label="Vincular una palabra de este campo">'+LINK_TOOL_SVG+'</button><button class="field-tool" type="button" data-field="'+id+'" data-act="unlink" title="Quitar el vínculo de la selección" aria-label="Quitar el vínculo de la selección">'+UNLINK_TOOL_SVG+'</button></div></div>').join('');fieldsBuiltFor=fieldsSig()}
 const fval=id=>{const el=document.getElementById('f_'+id);return el?el.value:''};
 function paintFieldsView(o){const w=document.getElementById('detailFieldsView');if(!w)return;w.innerHTML=activeFields().map(id=>'<div class="frow"><b>'+FIELD_LABELS[id]+'</b><span>'+inlineWikiLinks(escHtml(o[id]||'—'))+'</span></div>').join('')}
-function readFields(){let raw=lsGet(dfk());if(raw===null){const o=lsGet(oldfk());if(o!==null){raw=o;lsSet(dfk(),o)}}let o={};try{o=JSON.parse(raw||'{}')}catch(e){o={}}if(fieldsBuiltFor!==fieldsSig())buildFields();activeFields().forEach(id=>{const el=document.getElementById('f_'+id);if(el)el.value=o[id]||''});const hl=document.getElementById('f_headline'),hv=document.getElementById('headlineView');if(hl)hl.value=o.headline||'';if(hv){hv.textContent=o.headline||'';hv.hidden=!o.headline}paintFieldsView(o);const cq=document.getElementById('f_citado');if(cq)cq.value=lsGet(dqk())||''}
-function saveFields(){let o={};try{o=JSON.parse(lsGet(dfk())||'{}')||{}}catch(e){o={}}activeFields().forEach(id=>{const el=document.getElementById('f_'+id);if(el)o[id]=el.value});const hl=document.getElementById('f_headline');if(hl)o.headline=hl.value;const cq=document.getElementById('f_citado');try{if(cq){const qv=cq.value.trim();if(qv)localStorage.setItem(dqk(),qv);else if(lsGet(dqk())!==null)localStorage.removeItem(dqk())}}catch(e){return false}try{localStorage.setItem(dfk(),JSON.stringify(o));return true}catch(e){return false}}
+function readFields(){let raw=lsGet(dfk());if(raw===null){const o=lsGet(oldfk());if(o!==null){raw=o;lsSet(dfk(),o)}}let o={};try{o=JSON.parse(raw||'{}')}catch(e){o={}}o=migratedFieldObj(o,activeFields());if(fieldsBuiltFor!==fieldsSig())buildFields();activeFields().forEach(id=>{const el=document.getElementById('f_'+id);if(el)el.value=o[id]||''});const hl=document.getElementById('f_headline'),hv=document.getElementById('headlineView');if(hl)hl.value=o.headline||'';if(hv){hv.textContent=o.headline||'';hv.hidden=!o.headline}paintFieldsView(o);const cq=document.getElementById('f_citado');if(cq)cq.value=lsGet(dqk())||''}
+function saveFields(){let o={};try{o=JSON.parse(lsGet(dfk())||'{}')||{}}catch(e){o={}}o=migratedFieldObj(o,activeFields());activeFields().forEach(id=>{const el=document.getElementById('f_'+id);if(el)o[id]=el.value});const hl=document.getElementById('f_headline');if(hl)o.headline=hl.value;const cq=document.getElementById('f_citado');try{if(cq){const qv=cq.value.trim();if(qv)localStorage.setItem(dqk(),qv);else if(lsGet(dqk())!==null)localStorage.removeItem(dqk())}}catch(e){return false}try{localStorage.setItem(dfk(),JSON.stringify(o));return true}catch(e){return false}}
 function paintDetailArt(){const n=NODES[detailNode],im=n&&safeImg(n.img);const ph=(EDITOR&&!detailText.hidden)?'Imagen<br>clic para añadir':'Sin ilustración';detailArt.innerHTML=im?'<img alt="'+attr(n.name)+'" src="'+attr(im)+'">':'<span>'+ph+'</span>';const e2=detailArt.querySelector('img');if(e2)e2.addEventListener('error',()=>{e2.title='No se encontró '+n.img;e2.style.opacity='.3'});const del=document.getElementById('detailImgDel');if(del)del.hidden=detailText.hidden||!im}
 function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function inlineSrc(id){return lsGet(inlineKey(id))}
@@ -1033,7 +1034,7 @@ function foldMap(s){
  for(const ch of text){const f=ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();for(let k=0;k<f.length;k++){out+=f[k];map.push([i,i+ch.length])}i+=ch.length}
  return {s:out,map};
 }
-function searchFieldsFor(vk,n){return (n&&n.cats)||FIELD_SETS[vk]||FIELD_IDS}
+function searchFieldsFor(vk,n){const fs=(n&&n.cats)||FIELD_SETS[vk]||FIELD_IDS;return fs.map(id=>id==='raza'?'origen':id)}
 function buildSearchIndex(){
  const idx=[];
  Object.keys(VIEWS).forEach(vk=>{
@@ -1045,7 +1046,7 @@ function buildSearchIndex(){
    const bodyPlain=plainSearch(body);
    let rawF=lsGet('enosi-fields-'+vk+'-'+sl);
    if(rawF===null)rawF=lsGet('enosi-fields-'+vk+'-'+i);
-   let o={};try{o=JSON.parse(rawF||'{}')||{}}catch(e){o={}}
+   let o={};try{o=JSON.parse(rawF||'{}')||{}}catch(e){o={}}o=migratedFieldObj(o,searchFieldsFor(vk,n));
    const fs=[];
    if(o.headline&&String(o.headline).trim())fs.push({id:'headline',label:'Título superior',value:String(o.headline)});
    searchFieldsFor(vk,n).forEach(id=>{const val=o[id];if(val!=null&&String(val).trim()){const plain=plainSearch(String(val));if(plain)fs.push({id,label:FIELD_LABELS[id]||id,value:plain})}});
